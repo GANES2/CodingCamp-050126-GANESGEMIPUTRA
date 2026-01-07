@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Todo List</h1>
+      <p class="sub">Add tasks, filter, and manage your day.</p>
+    </header>
+
+    <section class="card">
+      <form id="todoForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="taskInput">Task</label>
+          <input id="taskInput" type="text" placeholder="Add a todo..." maxlength="80" />
+          <small class="hint">Max 80 chars.</small>
+        </div>
+
+        <div class="field">
+          <label for="dateInput">Due date</label>
+          <input id="dateInput" type="date" />
+          <small class="hint">Pick a date.</small>
+        </div>
+
+        <button type="submit" class="btn primary" aria-label="Add todo">
+          <span class="plus">＋</span>
+          Add
+        </button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters">
+          <label class="chip">
+            <input type="radio" name="filter" value="all" checked />
+            <span>All</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="filter" value="active" />
+            <span>Active</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="filter" value="done" />
+            <span>Done</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="filter" value="overdue" />
+            <span>Overdue</span>
+          </label>
+        </div>
+
+        <div class="rightTools">
+          <input id="searchInput" class="search" type="search" placeholder="Search task..." />
+          <button id="deleteAllBtn" class="btn danger" type="button">Delete All</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" aria-label="Todo table">
+          <thead>
+            <tr>
+              <th style="width:44%">Task</th>
+              <th style="width:18%">Due Date</th>
+              <th style="width:18%">Status</th>
+              <th style="width:20%">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="todoBody"></tbody>
+        </table>
+
+        <p id="emptyState" class="empty">No task found</p>
+      </div>
+
+      <footer class="footer">
+        <div class="stats" id="stats">0 items</div>
+        <button id="clearDoneBtn" class="btn ghost" type="button">Clear Done</button>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
